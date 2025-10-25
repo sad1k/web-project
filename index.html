@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новостной портал</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Основной контент */
+        main {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        /* Сетка новостей */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .news-category {
+            background-color: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .news-anons {
+            margin-bottom: 15px;
+            flex-grow: 1;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .news-anons.expanded {
+            max-height: 500px;
+        }
+        
+        .read-more {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            align-self: flex-start;
+        }
+        
+        .read-more:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Боковая панель */
+        aside {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        aside h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .popular-news {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        
+        .popular-news li {
+            margin-bottom: 10px;
+            padding: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .popular-news li:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            main {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Новостной портал</div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#">Категории</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <main>
+            <!-- Секция с новостями -->
+            <section>
+                <div class="news-grid" id="news-container">
+                    <!-- Новости будут добавлены через JavaScript -->
+                </div>
+            </section>
+
+            <!-- Боковая панель -->
+            <aside>
+                <h3>Топ-5 популярных новостей</h3>
+                <ol class="popular-news">
+                    <li>Новые меры поддержки малого бизнеса</li>
+                    <li>Открытие нового спортивного комплекса</li>
+                    <li>Итоги международной конференции по климату</li>
+                    <li>Прорыв в лечении онкологических заболеваний</li>
+                    <li>Новые правила для пользователей социальных сетей</li>
+                </ol>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>&copy; 2023 Новостной портал. Все права защищены.</div>
+                <div>Контактный email: <a href="mailto:info@newsportal.ru">info@newsportal.ru</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные новостей
+        const newsData = [
+            {
+                title: "Новые меры поддержки малого бизнеса",
+                date: "2023-11-15",
+                category: "Экономика",
+                anons: "Правительство объявило о введении дополнительных мер поддержки малого и среднего бизнеса, включая налоговые льготы и субсидии на развитие."
+            },
+            {
+                title: "Открытие нового спортивного комплекса",
+                date: "2023-11-14",
+                category: "Спорт",
+                anons: "В центре города состоялось торжественное открытие современного спортивного комплекса с бассейном, тренажерными залами и площадками для командных игр."
+            },
+            {
+                title: "Итоги международной конференции по климату",
+                date: "2023-11-13",
+                category: "Экология",
+                anons: "Участники конференции договорились о совместных действиях по сокращению выбросов парниковых газов и переходу на возобновляемые источники энергии."
+            },
+            {
+                title: "Прорыв в лечении онкологических заболеваний",
+                date: "2023-11-12",
+                category: "Медицина",
+                anons: "Ученые разработали новый метод терапии, который показал высокую эффективность в лечении нескольких видов рака на поздних стадиях."
+            },
+            {
+                title: "Новые правила для пользователей социальных сетей",
+                date: "2023-11-11",
+                category: "Технологии",
+                anons: "Вступили в силу новые правила регулирования контента в социальных сетях, направленные на защиту пользователей от недостоверной информации."
+            },
+            {
+                title: "Фестиваль современного искусства",
+                date: "2023-11-10",
+                category: "Культура",
+                anons: "В городе проходит ежегодный фестиваль современного искусства, где представлены работы молодых художников, скульпторов и цифровых творцов."
+            },
+            {
+                title: "Изменения в системе образования",
+                date: "2023-11-09",
+                category: "Образование",
+                anons: "Министерство образования анонсировало реформу системы высшего образования, включающую новые стандарты и программы обучения."
+            }
+        ];
+
+        // Функция для создания новостной карточки
+        function createNewsCard(news, index) {
+            const card = document.createElement('article');
+            card.className = 'news-card';
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <h2>${news.title}</h2>
+                    <div class="news-meta">
+                        <span class="news-date">${formatDate(news.date)}</span>
+                        <span class="news-category">${news.category}</span>
+                    </div>
+                    <div class="news-anons" id="anons-${index}">
+                        <p>${news.anons}</p>
+                    </div>
+                    <button class="read-more" data-index="${index}">Читать далее</button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Функция для форматирования даты
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('ru-RU', options);
+        }
+
+        // Функция для переключения видимости анонса
+        function toggleAnons(index) {
+            const anonsElement = document.getElementById(`anons-${index}`);
+            const button = document.querySelector(`button[data-index="${index}"]`);
+            
+            if (anonsElement.classList.contains('expanded')) {
+                anonsElement.classList.remove('expanded');
+                button.textContent = 'Читать далее';
+            } else {
+                anonsElement.classList.add('expanded');
+                button.textContent = 'Свернуть';
+            }
+        }
+
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsContainer = document.getElementById('news-container');
+            
+            // Добавляем новостные карточки
+            newsData.forEach((news, index) => {
+                const card = createNewsCard(news, index);
+                newsContainer.appendChild(card);
+            });
+            
+            // Добавляем обработчики событий для кнопок
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    toggleAnons(index);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
